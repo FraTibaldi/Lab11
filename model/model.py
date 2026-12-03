@@ -30,7 +30,6 @@ class Model:
         Restituisce la lista delle stazioni presenti nel grafo.
         :return: lista delle stazioni presenti nel grafo.
         """
-        # TODO
         return sorted(self.G.nodes(), key = lambda c : c.id) # restituisce una lista delle stazioni presenti nel grafo
 
     def get_num_neighbors(self, node):
@@ -39,7 +38,6 @@ class Model:
         :param node: una stazione (cioè un nodo del grafo)
         :return: numero di vicini diretti del nodo indicato
         """
-        # TODO
         return len(list(self.G.neighbors(node)))
 
     def get_num_connected_components(self):
@@ -47,7 +45,6 @@ class Model:
         Restituisce il numero di componenti connesse del grafo.
         :return: numero di componenti connesse
         """
-        # TODO
         number = nx.number_connected_components(self.G)
         return number
 
@@ -67,5 +64,31 @@ class Model:
 
         return a
         """
-
         # TODO
+        a = self.get_reachable_dfs_tree(start)
+        b = self.get_reachable_recursive(start)
+        a.discard(start)
+        b.discard(start)
+
+        if a == b:
+            return list(a)
+        raise ValueError("I risultati di dfs_tree e della DFS ricorsiva non coincidono")
+
+    def get_reachable_dfs_tree(self, start):
+        dfs_tree = nx.dfs_tree(self.G, start)
+        return set(dfs_tree)
+
+    def get_reachable_recursive(self, nodo, visitati = None):
+        if visitati is None:
+            visitati = set()
+
+        visitati.add(nodo)
+        for vicino in self.G.neighbors(nodo):
+            if vicino not in visitati:
+                self.get_reachable_recursive(vicino, visitati)
+
+        return visitati
+
+
+
+

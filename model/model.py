@@ -64,9 +64,22 @@ class Model:
 
         return a
         """
-        # TODO
-        a = self.get_reachable_dfs_tree(start)
-        b = self.get_reachable_recursive(start)
+        def get_reachable_dfs_tree(start):
+            dfs_tree = nx.dfs_tree(self.G, start) # restituisce un grafo
+            return set(dfs_tree) # set dei nodi dell'albero appena creato
+
+        def get_reachable_recursive(nodo, visitati = None):
+            if visitati is None:
+                visitati = set()
+            visitati.add(nodo)
+            for vicino in self.G.neighbors(nodo):
+                if vicino not in visitati:
+                    get_reachable_recursive(vicino, visitati)
+
+            return visitati
+
+        a = get_reachable_dfs_tree(start)
+        b = get_reachable_recursive(start)
         a.discard(start)
         b.discard(start)
 
@@ -74,20 +87,8 @@ class Model:
             return list(a)
         raise ValueError("I risultati di dfs_tree e della DFS ricorsiva non coincidono")
 
-    def get_reachable_dfs_tree(self, start):
-        dfs_tree = nx.dfs_tree(self.G, start)
-        return set(dfs_tree)
 
-    def get_reachable_recursive(self, nodo, visitati = None):
-        if visitati is None:
-            visitati = set()
 
-        visitati.add(nodo)
-        for vicino in self.G.neighbors(nodo):
-            if vicino not in visitati:
-                self.get_reachable_recursive(vicino, visitati)
-
-        return visitati
 
 
 
